@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+<!-- Mobile Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ======== SIDEBAR ======== -->
+<aside class="sidebar" id="sidebar">
+
+  <a href="../index.html" class="sidebar-brand">
+    <div class="sidebar-logo"><i class="ti ti-checkbox"></i></div>
+    <span class="sidebar-title">TaskFlow</span>
+  </a>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+
+    <a class="nav-item active" data-filter="all" href="#">
+      <i class="ti ti-layout-dashboard"></i>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-item" data-filter="todo" href="#">
+      <i class="ti ti-list-check"></i>
+      <span>My Tasks</span>
+      <span class="nav-badge" id="navBadgeTodo">0</span>
+    </a>
+    <a class="nav-item" data-filter="inprogress" href="#">
+      <i class="ti ti-loader"></i>
+      <span>In Progress</span>
+      <span class="nav-badge red" id="navBadgeInProgress">0</span>
+    </a>
+    <a class="nav-item" data-filter="done" href="#">
+      <i class="ti ti-circle-check"></i>
+      <span>Completed</span>
+    </a>
+
+    <div class="nav-separator"></div>
+    <div class="nav-section-label">Workspace</div>
+
+    <a class="nav-item" href="#">
+      <i class="ti ti-users"></i>
+      <span>Team</span>
+    </a>
+    <a class="nav-item" href="#">
+      <i class="ti ti-chart-bar"></i>
+      <span>Analytics</span>
+    </a>
+    <a class="nav-item" href="#">
+      <i class="ti ti-calendar"></i>
+      <span>Calendar</span>
+    </a>
+
+    <div class="nav-separator"></div>
+    <div class="nav-section-label">Account</div>
+
+    <a class="nav-item" href="#">
+      <i class="ti ti-settings"></i>
+      <span>Settings</span>
+    </a>
+    <a class="nav-item danger" id="logoutBtn" href="#" onclick="event.preventDefault(); AuthAPI.logout()">
+      <i class="ti ti-logout"></i>
+      <span>Logout</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-user">
+    <div class="sidebar-avatar" id="sidebarAvatar">?</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name" id="sidebarUserName">Loading...</div>
+      <div class="sidebar-user-role" id="sidebarUserRole">Member</div>
+    </div>
+  </div>
+
+</aside>
+
+<!-- ======== MAIN ======== -->
+<div class="main-wrapper" id="mainWrapper">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-toggle" id="sidebarToggle" title="Toggle sidebar">
+        <i class="ti ti-menu-2"></i>
+      </div>
+      <div class="page-title">TaskFlow</div>
+      <div class="topbar-search">
+        <i class="ti ti-search"></i>
+        <input type="text" id="globalSearch" placeholder="Search tasks… (or press /)" />
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Sort -->
+      <select class="form-select" id="sortSelect" style="padding:7px 34px 7px 12px;border-radius:var(--r-full);font-size:12.5px;min-width:130px">
+        <option value="due">Sort by Due Date</option>
+        <option value="priority">Sort by Priority</option>
+        <option value="title">Sort by Title</option>
+        <option value="created">Sort by Created</option>
+      </select>
+
+      <!-- Dark Mode -->
+      <div class="topbar-icon-btn" id="darkToggle" onclick="toggleDarkMode()" title="Toggle dark mode">
+        <i class="ti ti-moon"></i>
+      </div>
+
+      <!-- Notifications -->
+      <div class="topbar-icon-btn" title="Notifications">
+        <i class="ti ti-bell"></i>
+        <span class="notif-dot"></span>
+      </div>
+
+      <!-- Avatar -->
+      <div class="topbar-avatar" id="topbarAvatar" title="Profile">?</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- Page Header -->
+    <div class="page-header fade-in">
+      <div class="page-header-text">
+        <h2 id="pageTitle">All Tasks</h2>
+        <p id="pageSubtitle">Every task across all projects</p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn-outline btn-sm" onclick="openAddModal()">
+          <i class="ti ti-filter"></i> Filter
+        </button>
+        <button class="btn-primary btn-sm" onclick="openAddModal()">
+          <i class="ti ti-plus"></i> Add Task
+        </button>
+      </div>
+    </div>
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div class="welcome-content">
+        <h3 id="welcomeName">Good day! 👋</h3>
+        <p>You have <strong id="statPendingInline">—</strong> pending tasks. Keep up the momentum!</p>
+        <div class="welcome-meta">
+          <div class="welcome-meta-item">
+            <i class="ti ti-calendar"></i>
+            <span id="todayDate"></span>
+          </div>
+          <div class="welcome-meta-item">
+            <i class="ti ti-trophy"></i>
+            <span id="statDoneInline">—</span>
+          </div>
+          <div class="welcome-meta-item">
+            <i class="ti ti-bolt"></i>
+            Press <strong>N</strong> to add task
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card stagger-1">
+        <div class="stat-card-top">
+          <div class="stat-icon blue"><i class="ti ti-clipboard-list"></i></div>
+          <div class="stat-change up"><i class="ti ti-trending-up"></i> 12%</div>
+        </div>
+        <div class="stat-value" id="statTotal">—</div>
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-progress-bar"><div class="stat-progress-fill" id="statProgressTotal" style="width:0%"></div></div>
+      </div>
+
+      <div class="stat-card stagger-2">
+        <div class="stat-card-top">
+          <div class="stat-icon green"><i class="ti ti-circle-check"></i></div>
+          <div class="stat-change up"><i class="ti ti-trending-up"></i> 8%</div>
+        </div>
+        <div class="stat-value" id="statDone">—</div>
+        <div class="stat-label">Completed</div>
+        <div class="stat-progress-bar"><div class="stat-progress-fill" id="statProgressDone" style="width:0%;background:linear-gradient(90deg,var(--green),#4ade80)"></div></div>
+      </div>
+
+      <div class="stat-card stagger-3">
+        <div class="stat-card-top">
+          <div class="stat-icon orange"><i class="ti ti-loader"></i></div>
+          <div class="stat-change down"><i class="ti ti-trending-down"></i> 3%</div>
+        </div>
+        <div class="stat-value" id="statInProgress">—</div>
+        <div class="stat-label">In Progress</div>
+        <div class="stat-progress-bar"><div class="stat-progress-fill" id="statProgressInProgress" style="width:0%;background:linear-gradient(90deg,var(--orange),#fb923c)"></div></div>
+      </div>
+
+      <div class="stat-card stagger-4">
+        <div class="stat-card-top">
+          <div class="stat-icon red"><i class="ti ti-clock-exclamation"></i></div>
+        </div>
+        <div class="stat-value" id="statOverdue">—</div>
+        <div class="stat-label">Overdue</div>
+        <div class="stat-progress-bar"><div class="stat-progress-fill" id="statProgressPending" style="width:0%;background:linear-gradient(90deg,var(--red),#f87171)"></div></div>
+      </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+
+      <!-- Left: Task List -->
+      <div class="tasks-section">
+        <div class="section-header">
+          <h3>Tasks</h3>
+          <span style="font-size:12px;color:var(--text3)" id="taskCount"></span>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-bar">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="todo">To Do</button>
+          <button class="filter-tab" data-filter="inprogress">In Progress</button>
+          <button class="filter-tab" data-filter="done">Done</button>
+        </div>
+
+        <!-- Task Cards -->
+        <div class="task-list" id="taskList">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+
+        <!-- Progress Card -->
+        <div class="progress-card">
+          <div class="section-header" style="margin-bottom:0">
+            <h3>Overall Progress</h3>
+            <i class="ti ti-refresh" style="color:var(--text3);cursor:pointer;font-size:16px" onclick="updateStats()"></i>
+          </div>
+          <div class="circular-progress-wrap">
+            <svg class="circular-svg" width="120" height="120" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="#2563EB"/>
+                  <stop offset="100%" stop-color="#6366f1"/>
+                </linearGradient>
+              </defs>
+              <circle class="circular-track" cx="50" cy="50" r="45"/>
+              <circle class="circular-fill"  cx="50" cy="50" r="45"/>
+            </svg>
+            <div class="circular-label">
+              <div class="circular-value" id="progressValue">0%</div>
+              <div class="circular-sublabel" id="progressSublabel">0 of 0 tasks</div>
+            </div>
+          </div>
+          <div class="progress-stats">
+            <div class="progress-stat-item">
+              <div class="progress-stat-value" id="progressStatDone">0</div>
+              <div class="progress-stat-label">Completed</div>
+            </div>
+            <div class="progress-stat-item">
+              <div class="progress-stat-value" id="progressStatLeft">0</div>
+              <div class="progress-stat-label">Remaining</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendar Card -->
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <h3 id="calendarMonth" style="font-size:14px;font-weight:700"></h3>
+            <div style="display:flex;gap:6px">
+              <div class="btn-icon" style="width:28px;height:28px;font-size:14px"><i class="ti ti-chevron-left"></i></div>
+              <div class="btn-icon" style="width:28px;height:28px;font-size:14px"><i class="ti ti-chevron-right"></i></div>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="section-header" style="margin-top:20px;margin-bottom:0">
+            <h3 style="font-size:13px">Upcoming Deadlines</h3>
+          </div>
+          <div class="due-list" id="dueList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div><!-- /right-panel -->
+    </div><!-- /dashboard-grid -->
+  </main>
+</div><!-- /main-wrapper -->
+
+<!-- ======== ADD/EDIT TASK MODAL ======== -->
+<div class="modal-overlay" id="taskModalOverlay" style="display:none">
+  <div class="modal-box scale-in">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add New Task</h3>
+      <button class="btn-icon" onclick="closeModal()" aria-label="Close"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="taskForm" onsubmit="event.preventDefault(); saveTask()">
+        <div class="task-modal-grid">
+
+          <div class="form-group span-full">
+            <label class="form-label">Task Title *</label>
+            <div class="input-wrapper">
+              <i class="ti ti-pencil input-icon"></i>
+              <input type="text" class="form-input" id="taskTitle" placeholder="e.g. Design new landing page" required />
+            </div>
+          </div>
+
+          <div class="form-group span-full">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" id="taskDesc" placeholder="What needs to be done?"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select class="form-select" id="taskPriority">
+              <option value="high">🔴 High</option>
+              <option value="medium" selected>🟠 Medium</option>
+              <option value="low">🟢 Low</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="taskStatus">
+              <option value="todo" selected>To Do</option>
+              <option value="inprogress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <div class="input-wrapper">
+              <i class="ti ti-tag input-icon"></i>
+              <input type="text" class="form-input" id="taskCategory" placeholder="e.g. Engineering, Design" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Due Date</label>
+            <div class="input-wrapper">
+              <i class="ti ti-calendar input-icon"></i>
+              <input type="date" class="form-input" id="taskDue" />
+            </div>
+          </div>
+
+          <div class="form-group span-full">
+            <label class="form-label">Card Color</label>
+            <div id="colorPicker" class="color-picker-row"></div>
+          </div>
+
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary btn-sm" id="saveTaskBtn" onclick="saveTask()">
+        <i class="ti ti-check"></i> Save Task
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== PAGE LOADER ======== -->
+<div id="pageLoader" style="
+  display:none; position:fixed; inset:0;
+  background:rgba(248,250,252,.75); backdrop-filter:blur(4px);
+  z-index:999; align-items:center; justify-content:center; flex-direction:column; gap:14px;">
+  <div style="
+    width:44px; height:44px;
+    border:4px solid var(--blue-light);
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:spin .7s linear infinite;">
+  </div>
+  <span style="font-size:13px;font-weight:600;color:var(--text2)">Loading tasks…</span>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

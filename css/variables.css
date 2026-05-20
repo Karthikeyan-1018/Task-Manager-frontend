@@ -1,0 +1,99 @@
+/* ============================================
+   TASKFLOW — CSS DESIGN TOKENS
+   css/variables.css
+   ============================================ */
+
+:root {
+  /* Brand Colors */
+  --blue:        #2563EB;
+  --blue-dark:   #1E3A8A;
+  --blue-mid:    #1D4ED8;
+  --blue-hover:  #1a56db;
+  --blue-light:  #DBEAFE;
+  --blue-pale:   #EFF6FF;
+  --blue-glass:  rgba(37, 99, 235, 0.08);
+
+  /* Semantic Colors */
+  --red:         #EF4444;
+  --red-light:   #FEE2E2;
+  --orange:      #F97316;
+  --orange-light:#FFEDD5;
+  --green:       #22C55E;
+  --green-light: #DCFCE7;
+  --yellow:      #EAB308;
+  --yellow-light:#FEF9C3;
+  --purple:      #8B5CF6;
+  --purple-light:#EDE9FE;
+
+  /* Neutral Palette */
+  --bg:          #F8FAFC;
+  --bg-alt:      #F1F5F9;
+  --white:       #FFFFFF;
+  --text:        #0F172A;
+  --text2:       #475569;
+  --text3:       #94A3B8;
+  --border:      #E2E8F0;
+  --border-light:#F1F5F9;
+  --card:        #FFFFFF;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.05), 0 1px 8px rgba(0,0,0,.04);
+  --shadow:      0 2px 8px rgba(0,0,0,.06), 0 4px 20px rgba(37,99,235,.07);
+  --shadow-md:   0 4px 16px rgba(0,0,0,.08), 0 8px 32px rgba(37,99,235,.10);
+  --shadow-lg:   0 8px 40px rgba(37,99,235,.16), 0 2px 8px rgba(0,0,0,.06);
+  --shadow-btn:  0 4px 14px rgba(37,99,235,.35);
+
+  /* Radius */
+  --r-xs:  4px;
+  --r-sm:  8px;
+  --r:     12px;
+  --r-lg:  16px;
+  --r-xl:  24px;
+  --r-2xl: 32px;
+  --r-full:9999px;
+
+  /* Sidebar */
+  --sidebar-w: 240px;
+  --sidebar-collapsed: 70px;
+
+  /* Typography */
+  --font: 'Poppins', sans-serif;
+
+  /* Transitions */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --t:    all .22s var(--ease);
+  --t-slow: all .4s var(--ease);
+
+  /* Z-index */
+  --z-sidebar:  100;
+  --z-navbar:   200;
+  --z-modal:    300;
+  --z-toast:    400;
+}
+
+/* ---- DARK MODE ---- */
+[data-theme="dark"] {
+  --bg:          #0F172A;
+  --bg-alt:      #1E293B;
+  --white:       #1E293B;
+  --text:        #F1F5F9;
+  --text2:       #94A3B8;
+  --text3:       #475569;
+  --border:      #334155;
+  --border-light:#1E293B;
+  --card:        #1E293B;
+  --blue-pale:   rgba(30,58,138,.25);
+  --blue-light:  rgba(30,58,138,.45);
+  --blue-glass:  rgba(37,99,235,.12);
+
+  --red-light:   rgba(239,68,68,.15);
+  --orange-light:rgba(249,115,22,.15);
+  --green-light: rgba(34,197,94,.15);
+  --yellow-light:rgba(234,179,8,.15);
+  --purple-light:rgba(139,92,246,.15);
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.25);
+  --shadow:      0 2px 8px rgba(0,0,0,.25), 0 4px 20px rgba(0,0,0,.2);
+  --shadow-md:   0 4px 20px rgba(0,0,0,.3);
+  --shadow-lg:   0 8px 40px rgba(0,0,0,.4);
+}
