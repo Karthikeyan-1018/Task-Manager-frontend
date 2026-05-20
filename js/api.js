@@ -11,8 +11,7 @@
 
 // ---- Base URL — change this when you deploy ----
 // During local development your backend runs on :5000
-const API_BASE = 'https://task-manager-taa5.onrender.com';
-
+const API_BASE = 'https://task-manager-taa5.onrender.com/api';
 // ============================================================
 //  TOKEN HELPERS
 //  JWT is stored in localStorage under 'taskflow_token'.
